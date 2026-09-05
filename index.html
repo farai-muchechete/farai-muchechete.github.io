@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Farai Muchechete — Finance, Risk Management, Investment & Portfolio Analysis, Financial Modeling.">
+<title>Farai Muchechete | Finance • Risk • Investment Analysis</title>
+
+<style>
+:root{
+ --ink:#07101d;
+ --navy:#061b3b;
+ --navy2:#0a2b5e;
+ --blue:#1458ad;
+ --sky:#8db9f5;
+ --gold:#d7b66d;
+ --paper:#f7f9fc;
+ --white:#fff;
+ --muted:#64748b;
+ --line:#dbe4ef;
+ --black:#03070d;
+ --shadow:0 20px 55px rgba(6,27,59,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:100;background:rgba(4,15,32,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.nav-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{font-size:1.05rem;font-weight:950;letter-spacing:.065em;text-decoration:none}
+.brand span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:23px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;color:#dbe6f5;font-size:.88rem;font-weight:800}
+.nav-links a:hover{color:#fff}
+.nav-cta{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 14px}
+
+/* Market visual language */
+.market-grid{
+ position:absolute;inset:0;pointer-events:none;opacity:.15;
+ background-image:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.curve{position:absolute;pointer-events:none;border:1px solid rgba(141,185,245,.18);border-radius:50%;transform:rotate(-13deg)}
+.curve.a{width:880px;height:260px;right:-310px;top:110px}
+.curve.b{width:930px;height:290px;right:-330px;top:185px;border-color:rgba(255,255,255,.10)}
+.curve.c{width:980px;height:320px;right:-350px;top:260px;border-color:rgba(215,182,109,.12)}
+.line{position:absolute;right:-6%;height:1px;width:62%;background:rgba(255,255,255,.14);transform:rotate(-9deg);pointer-events:none}
+.line.one{top:25%}.line.two{top:33%;opacity:.55}.line.three{top:41%;opacity:.3}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:110px 0 92px;color:#fff;
+ background:
+ radial-gradient(circle at 16% 18%,rgba(20,88,173,.5),transparent 29%),
+ linear-gradient(118deg,#030b18 0%,#061b3b 43%,#0b3979 100%)}
+.hero-content{position:relative;z-index:2}
+.eyebrow{margin:0 0 18px;color:#dceaff;font-size:.78rem;font-weight:950;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow:before{content:"";display:inline-block;width:34px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+.hero-name{font-size:clamp(3.8rem,8vw,7.1rem);line-height:.92;letter-spacing:-.065em;margin:0;font-weight:950}
+.hero-name .last{color:#a9c9fa}
+.hero-title{margin:27px 0 0;font-size:clamp(1.15rem,2vw,1.5rem);font-weight:800;letter-spacing:-.015em;color:#eef5ff}
+.hero-copy{max-width:820px;margin:20px 0 31px;color:#c7d5e7;font-size:1.07rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;border-radius:10px;text-decoration:none;font-weight:900;transition:.2s}
+.button.primary{background:#fff;color:#071b3b}
+.button.secondary{border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04)}
+.button:hover{transform:translateY(-3px)}
+.hero-strip{margin-top:65px;border-top:1px solid rgba(255,255,255,.18);padding-top:23px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hero-strip strong{display:block;font-size:.94rem}.hero-strip span{color:#9fb2ca;font-size:.78rem}
+
+/* Finance imagery panels */
+.market-photo{position:absolute;right:4%;top:17%;width:390px;height:330px;border-radius:22px;overflow:hidden;opacity:.17;mix-blend-mode:screen;border:1px solid rgba(255,255,255,.15);z-index:1}
+.market-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.75)}
+.photo-caption{position:absolute;bottom:12px;left:15px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+
+/* Sections */
+section{position:relative;padding:92px 0}
+.section-label{margin:0 0 10px;color:var(--blue);font-weight:950;letter-spacing:.15em;text-transform:uppercase;font-size:.73rem}
+h2{margin:0 0 18px;font-size:clamp(2rem,4vw,3.3rem);line-height:1.06;letter-spacing:-.045em}
+.lead{max-width:790px;color:var(--muted);font-size:1.04rem;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px}
+
+/* Education */
+.education{background:#fff}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.edu-card{background:linear-gradient(145deg,#f8fbff,#fff);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.edu-card.primary{background:linear-gradient(135deg,#071b3b,#0b3978);color:#fff;border:0}
+.edu-card h3{margin:0 0 7px;font-size:1.3rem}
+.edu-card .meta{font-weight:800;color:#3970ad;margin:0 0 14px}
+.edu-card.primary .meta{color:#9fc3f4}
+.edu-card p{margin:0;color:var(--muted)}
+.edu-card.primary p{color:#c5d4e8}
+.capability-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.capability{padding:15px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);border-radius:12px}
+.capability strong{display:block;font-size:.85rem}.capability span{font-size:.75rem;color:#b9cae0}
+
+/* Projects */
+.dark{background:var(--black);color:#fff;overflow:hidden}
+.dark .section-label{color:#9fc4fb}.dark .lead{color:#b8c7da}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:42px}
+.project{position:relative;background:#fff;color:var(--ink);border:1px solid #dbe4ef;border-radius:20px;padding:30px;overflow:hidden;box-shadow:0 14px 45px rgba(0,0,0,.15);transition:.22s}
+.project:hover{transform:translateY(-5px)}
+.project:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#092a5b,#3c82e5,#d7b66d)}
+.project.featured{grid-column:span 2;background:linear-gradient(135deg,#08214a,#0d478d);color:#fff}
+.project-number{font-size:.7rem;font-weight:950;letter-spacing:.16em;color:#5d718b}
+.featured .project-number{color:#9fc4fb}
+.project h3{font-size:1.3rem;line-height:1.2;margin:10px 0 12px}
+.project p{margin:0;color:var(--muted)}
+.featured p{color:#c8d7e9}
+.tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:20px 0 0;padding:0}
+.tags li{padding:5px 9px;border-radius:999px;background:#edf3fb;color:#173d6c;font-size:.73rem;font-weight:850}
+.featured .tags li{background:rgba(255,255,255,.1);color:#e8f1ff;border:1px solid rgba(255,255,255,.08)}
+
+/* Experience */
+.timeline{border-left:2px solid #d1dce9;padding-left:30px;margin-top:40px}
+.role{position:relative;padding-bottom:38px}
+.role:before{content:"";position:absolute;left:-39px;top:5px;width:12px;height:12px;background:#fff;border:3px solid #1759aa;border-radius:50%}
+.role h3{margin:0 0 5px;font-size:1.2rem}
+.role .meta{margin:0 0 10px;color:#1759a1;font-weight:850;font-size:.88rem}
+.role p,.role li{color:var(--muted)}
+.role p{margin:5px 0}.role ul{margin:8px 0 0;padding-left:20px}
+
+/* Leadership */
+.blue-section{background:linear-gradient(125deg,#061a3a,#0b3979);color:#fff;overflow:hidden}
+.blue-section .section-label{color:#a7c8f6}.blue-section .lead{color:#c0cee0}
+.leadership-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:24px;margin-top:40px}
+.lead-card{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);border-radius:20px;padding:30px}
+.impact{font-size:4.4rem;font-weight:950;line-height:1;color:#fff}
+.impact-label{color:#aebfd5;font-size:.85rem}
+.lead-card h3{margin:0 0 7px;font-size:1.35rem}.lead-card .meta{color:#a7c8f6;font-weight:850}
+.lead-card p,.lead-card li{color:#c2d0e2}
+.lead-card ul{padding-left:20px}
+
+/* Skills/contact */
+.skills{background:#f3f6fa}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px}
+.skill h3{margin:0 0 9px;font-size:1rem}.skill p{margin:0;color:var(--muted);font-size:.87rem}
+.contact{text-align:center;background:#030a15;color:#fff;overflow:hidden}
+.contact .section-label{color:#a9c9f7}.contact .lead{color:#b9c7d9;margin:0 auto 28px}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.contact-links a{font-weight:900;text-decoration:none;color:#fff}
+.contact-links a:hover{color:#a9c9f7}
+footer{background:#02050a;color:#77869b;text-align:center;padding:25px;font-size:.8rem}
+
+@media(max-width:900px){
+ .market-photo{display:none}
+ .hero-strip{grid-template-columns:repeat(2,1fr)}
+ .edu-grid,.leadership-grid{grid-template-columns:1fr}
+ .skill-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .container{width:calc(100% - 28px)}
+ .nav-inner{align-items:flex-start;padding:13px 0}.nav-links{gap:10px;flex-wrap:wrap;justify-content:flex-end}.nav-cta{display:none}
+ .brand{font-size:.86rem}
+ .hero{padding:80px 0 65px}.hero-name{font-size:3.7rem}
+ .hero-strip{grid-template-columns:1fr 1fr}
+ .section-head{display:block}
+ .project-grid{grid-template-columns:1fr}.project.featured{grid-column:span 1}
+ .skill-grid{grid-template-columns:1fr}
+ section{padding:70px 0}
+}
+
+/* Subtle global-market background details */
+.money-symbols{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.money-symbols span{position:absolute;color:rgba(255,255,255,.075);font-weight:900;font-size:clamp(28px,4vw,58px);font-family:Georgia,serif}
+.money-symbols .m1{left:7%;top:22%}.money-symbols .m2{left:28%;top:70%;font-size:34px}
+.money-symbols .m3{right:31%;top:17%;font-size:30px}.money-symbols .m4{right:10%;bottom:13%;font-size:48px}
+.trend-chart{position:absolute;right:2%;bottom:4%;width:520px;height:170px;opacity:.14;pointer-events:none;z-index:0}
+.trend-chart .axis{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.35)}
+.trend-chart svg{width:100%;height:100%;overflow:visible}
+.trend-chart polyline{fill:none;stroke:#d7b66d;stroke-width:2.2}
+.trend-chart .trend-blue{stroke:#8db9f5;stroke-width:1.5}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:34px;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.14);display:flex;align-items:center;overflow:hidden;white-space:nowrap;color:rgba(215,182,109,.92);font-size:10px;letter-spacing:.14em;z-index:1}
+.ticker span{margin-right:32px}
+
+
+.cert-section{background:#fff}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.cert-card{position:relative;background:linear-gradient(145deg,#f8fbff,#fff);border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:0 10px 30px rgba(6,27,59,.07)}
+.cert-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#0a3978,#d7b66d);border-radius:17px 0 0 17px}
+.cert-year{font-size:.7rem;letter-spacing:.14em;font-weight:950;color:#1759a1}
+.cert-card h3{font-size:1.05rem;line-height:1.25;margin:9px 0 7px}
+.cert-card p{margin:0;color:var(--muted);font-size:.86rem}
+@media(max-width:900px){.cert-grid{grid-template-columns:1fr}}
+
+
+@media(max-width:650px){
+ .trend-chart{width:360px;height:125px;right:-80px;bottom:4%}
+ .ticker{font-size:8px}
+}
+
+
+.project-detail{margin-top:13px!important;font-size:.9rem}
+
+
+.edu-card.primary{
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+}
+.edu-card.primary .tags{margin-top:auto;padding-top:22px}
+.edu-grid{align-items:stretch}
+
+
+/* Enhanced global-finance atmosphere */
+.market-photo{
+  width:430px;height:355px;right:3%;top:13%;
+  opacity:.25;
+  box-shadow:0 28px 80px rgba(0,0,0,.25);
+}
+.market-photo:after{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,rgba(4,19,42,.15),rgba(4,19,42,.45)),
+    linear-gradient(to top,rgba(0,0,0,.58),transparent 42%);
+}
+.photo-caption{
+  z-index:2;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.market-photo img{
+  filter:grayscale(.25) contrast(1.1) brightness(.85) saturate(.7);
+}
+
+/* Clearer currency symbols */
+.money-symbols span{
+  color:rgba(255,255,255,.12);
+  text-shadow:0 0 24px rgba(141,185,245,.14);
+}
+.money-symbols .m1{left:6%;top:24%;font-size:66px}
+.money-symbols .m2{left:25%;top:67%;font-size:46px}
+.money-symbols .m3{right:36%;top:14%;font-size:50px}
+.money-symbols .m4{right:10%;bottom:16%;font-size:72px}
+
+/* Clearer market trend graphics */
+.trend-chart{
+  width:610px;height:205px;right:0;bottom:3%;opacity:.23;
+}
+.trend-chart polyline{stroke-width:2.8}
+.trend-chart .trend-blue{stroke-width:2}
+
+
+
+
+@media(max-width:900px){
+  .market-photo{display:none}
+}
+@media(max-width:650px){
+  .money-symbols span{opacity:.8}
+}
+
+
+.edu-grid .edu-card.primary{
+  min-height:100%;
+}
+.edu-grid .edu-card.primary .capability-grid{
+  flex:1;
+}
+
+
+.edu-grid{
+  align-items:stretch;
+}
+.edu-grid .edu-card{
+  height:100%;
+  min-height:660px;
+}
+
+
+@media(max-width:900px){
+  .edu-grid .edu-card{min-height:0}
+}
+
+</style>
+</head>
+
+<body>
+<nav>
+ <div class="container nav-inner">
+  <a class="brand" href="#home">FARAI <span>MUCHECHETE</span></a>
+  <ul class="nav-links">
+   <li><a href="#about">About</a></li>
+   <li><a href="#projects">Projects</a></li>
+   <li><a href="#experience">Experience</a></li>
+   <li><a href="#certifications">Certifications</a></li>
+   <li><a href="#leadership">Leadership</a></li>
+   <li><a class="nav-cta" href="#contact">Let's Connect</a></li>
+  </ul>
+ </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+ <div class="market-grid"></div><div class="curve a"></div><div class="curve b"></div><div class="curve c"></div>
+ <div class="line one"></div><div class="line two"></div><div class="line three"></div>
+
+ <!-- Replace these image URLs with licensed/local images if you want full control over hosting. -->
+ <div class="market-photo" aria-hidden="true">
+  <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85" alt="">
+  <div class="photo-caption">Global Finance · Capital Markets · Corporate Decision Making</div>
+ </div>
+
+ 
+ <div class="money-symbols" aria-hidden="true">
+  <span class="m1">$</span><span class="m2">€</span><span class="m3">¥</span><span class="m4">$</span>
+ </div>
+ <div class="trend-chart" aria-hidden="true">
+  <svg viewBox="0 0 520 170" preserveAspectRatio="none">
+   <polyline points="0,132 45,125 78,136 112,112 148,118 184,91 220,99 255,70 290,78 326,52 365,60 405,38 440,48 475,22 520,29"/>
+   <polyline class="trend-blue" points="0,150 42,142 80,145 120,126 160,132 201,109 242,115 281,96 318,102 359,76 401,82 438,63 476,70 520,46"/>
+  </svg>
+  <div class="axis"></div>
+ </div>
+ <div class="ticker" aria-hidden="true">
+  <span>USD • EUR • GBP • JPY</span>
+  <span>S&amp;P 500 • NASDAQ • DOW</span>
+  <span>UST 2Y • UST 10Y • CREDIT</span>
+  <span>GLOBAL MARKETS • RISK • CAPITAL</span>
+ </div>
+
+  <div class="container hero-content">
+<h1 class="hero-name">Farai <span class="last">Muchechete</span></h1>
+  <p class="hero-title">Quantitative Finance • Risk Management • Investment &amp; Portfolio Analysis • Financial Modeling</p>
+    <p class="hero-copy">
+   Master of Science in Quantitative Finance candidate at Washington University in St. Louis,
+   combining financial analysis, risk management, investment research, portfolio analytics,
+   and data-driven modeling to evaluate complex financial decisions.
+  </p>
+  <div class="actions">
+   <a class="button primary" href="#projects">Explore My Projects</a>
+   <a class="button secondary" href="YOUR_RESUME_LINK.pdf" target="_blank" rel="noopener">Download Résumé</a>
+  </div>
+
+  <div class="hero-strip">
+   <div><strong>Washington University in St. Louis</strong><span>MS in Quantitative Finance</span></div>
+   <div><strong>Risk &amp; Financial Analysis</strong><span>Professional experience</span></div>
+   <div><strong>Python · R · SQL · Excel</strong><span>Financial analytics toolkit</span></div>
+   <div><strong>SMP Council</strong><span>Leadership &amp; student engagement</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="education" id="about">
+ <div class="container">
+  <div class="section-head">
+   <div>
+    <p class="section-label">Education &amp; Capabilities</p>
+    <h2>Finance knowledge built for analysis, modeling, and decision-making.</h2>
+   </div>
+   <p class="lead">
+    My academic training combines quantitative finance with practical financial risk and investment analysis.
+    I use that foundation to build models, interpret market data, assess risk, and communicate recommendations.
+   </p>
+  </div>
+
+  <div class="edu-grid">
+   <article class="edu-card primary">
+    <h3>Washington University in St. Louis</h3>
+    <p class="meta">Master of Science in Quantitative Finance · Aug 2025 – Dec 2026</p>
+    <p>
+     Graduate training across financial markets and institutions, investment theory, quantitative risk management,
+     fixed income, corporate finance, mathematical finance, probability and stochastic processes, financial modeling,
+     derivatives, and applied analytics.
+    </p>
+    <div class="capability-grid">
+     <div class="capability"><strong>Financial Modeling</strong><span>Scenario analysis, valuation &amp; profitability</span></div>
+     <div class="capability"><strong>Investment Analysis</strong><span>Portfolio construction &amp; risk/return</span></div>
+     <div class="capability"><strong>Risk Analytics</strong><span>Credit, fixed income &amp; portfolio risk</span></div>
+     <div class="capability"><strong>Financial Markets &amp; Institutions</strong><span>Capital markets, banking, rates &amp; global financial systems</span></div>
+    </div>
+   </article>
+
+   <article class="edu-card primary">
+    <h3>Great Zimbabwe University</h3>
+    <p class="meta">Bachelor of Commerce in Risk Management &amp; Insurance · Mar 2019 – Oct 2023</p>
+    <p>
+     Foundation in investment analysis, financial risk management, risk modeling, derivatives,
+     actuarial science, enterprise risk management, accounting, internal controls, insurance analytics,
+     and pension funding.
+    </p>
+    <div class="capability-grid">
+     <div class="capability"><strong>Risk Management</strong><span>Enterprise, financial &amp; insurance risk</span></div>
+     <div class="capability"><strong>Investment Analysis</strong><span>Portfolio analysis &amp; financial markets</span></div>
+     <div class="capability"><strong>Risk Modeling</strong><span>Quantitative risk assessment &amp; analytics</span></div>
+     <div class="capability"><strong>Insurance &amp; Finance</strong><span>Underwriting, controls &amp; financial analysis</span></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="dark" id="projects">
+ <div class="market-grid"></div><div class="curve b"></div><div class="line one"></div>
+ <div class="container">
+  <div class="section-head">
+   <div>
+    <p class="section-label">Selected Projects</p>
+    <h2>Applied finance projects across credit, investments, banking, and fixed income.</h2>
+   </div>
+   <p class="lead">Four platforms designed to demonstrate financial reasoning, modeling, risk analysis, and practical decision support.</p>
+  </div>
+
+  <div class="project-grid">
+   <article class="project">
+    <span class="project-number">01 · CREDIT RISK</span>
+    <h3>Credit Risk Management Platform</h3>
+    <p>
+     Built a Python, SQL, and Power BI credit-risk analytics platform using 2.26M+ loan records to assess borrower
+     creditworthiness, estimate Probability of Default (PD), calculate Expected Credit Loss (ECL), segment portfolio risk,
+     identify key risk drivers, and support data-driven credit decisions through predictive modeling, portfolio analysis,
+     and interactive risk dashboards.
+    </p>
+    <ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li><li>PD</li><li>ECL</li><li>Machine Learning</li><li>Portfolio Analytics</li><li>Risk Dashboard</li></ul>
+   </article>
+
+   <article class="project">
+    <span class="project-number">02 · INVESTMENT ANALYTICS</span>
+    <h3>Multi-Asset Portfolio Analytics Platform</h3>
+    <p>
+     Building a Python-based platform for multi-asset investment analysis, including return and risk measurement,
+     correlation analysis, portfolio construction, portfolio risk simulation, and evaluation of diversified investment strategies.
+    </p>
+    <ul class="tags"><li>Python</li><li>NumPy</li><li>Pandas</li><li>Portfolio Management</li><li>Risk Analysis</li></ul>
+   </article>
+
+   <article class="project">
+    <span class="project-number">03 · WEALTH MANAGEMENT</span>
+    <h3>First Bank Wealth Management — Portfolio Lending &amp; Pricing Strategy</h3>
+    <p>
+     Ongoing Washington University in St. Louis practicum with First Bank Wealth Management. Developing a financial
+     model to evaluate portfolio-lending pricing, loan-to-value structures, competitive positioning, bank profitability,
+     credit risk, and client relationship economics for a senior-management proposal.
+    </p>
+    <ul class="tags"><li>Financial Modeling</li><li>Banking</li><li>Pricing</li><li>LTV</li><li>Credit</li><li>Strategy</li></ul>
+   </article>
+
+   <article class="project">
+    <span class="project-number">04 · FIXED INCOME RISK</span>
+    <h3>Fixed Income Risk Analytics Platform</h3>
+    <p>
+     Built a Python fixed-income risk engine that priced Treasury securities and calculated yield, duration, convexity,
+     and DV01; evaluated portfolio P&amp;L and risk contributions under parallel and non-parallel yield-curve shocks
+     from 25 to 100 bps.
+    </p>
+    <ul class="tags"><li>Python</li><li>Treasuries</li><li>Duration</li><li>Convexity</li><li>DV01</li><li>Stress Testing</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="container">
+  <p class="section-label">Professional Experience</p>
+  <h2>Professional experience grounded in risk and financial analysis.</h2>
+
+  <div class="timeline">
+   <article class="role">
+    <h3>Risk &amp; Underwriting Analysis · Agricultural Finance Corporation</h3>
+    <p class="meta">Zimbabwe · Mar 2024 – Apr 2025</p>
+    <ul>
+     <li>Conducted risk assessments for 200+ agricultural insurance cases, analyzing policyholder financial information, exposure profiles, and supporting documentation to evaluate <strong>financial risk and underwriting decisions</strong>.</li>
+     <li>Analyzed 350+ policies and claims using SQL and Excel to identify financial trends, portfolio exposures, risk patterns, and data discrepancies, supporting <strong>portfolio risk monitoring</strong>.</li>
+     <li>Validated and reconciled data across 100+ risk and underwriting reports, strengthening financial data integrity and supporting accurate <strong>risk reporting and analysis</strong>.</li>
+     <li>Evaluated policy, claims, and financial information to identify <strong>risk exposures, trends, and control gaps</strong>, supporting risk mitigation and informed underwriting decisions.</li>
+    </ul>
+   </article>
+
+   <article class="role">
+    <h3>Risk Management &amp; Audit Intern · Novellus Consulting Chartered Accountants</h3>
+    <p class="meta">Zimbabwe · Feb 2021 – Dec 2021</p>
+    <ul>
+     <li>Increased <strong>audit risk-assessment efficiency by 35%</strong> by analyzing financial statements and reconciling balance sheet and P&amp;L accounts, enabling earlier identification of <strong>financial discrepancies and risk exposures</strong>.</li>
+     <li>Assessed <strong>$200K+ in client assets</strong> for financial, operational, and compliance risks, evaluating financial information and identifying areas requiring risk mitigation.</li>
+     <li>Identified <strong>15+ financial and operational control deficiencies</strong> through audit testing and financial analysis, supporting stronger internal controls and reducing potential financial exposures.</li>
+     <li><strong>Prepared financial statements and tax returns</strong> for clients, ensuring regulatory compliance and improving the accuracy and completeness of financial reporting and analysis.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+
+<section class="cert-section" id="certifications">
+ <div class="container">
+  <p class="section-label">Certifications &amp; Professional Development</p>
+  <h2>Continuous development across finance, data, and modeling.</h2>
+  <div class="cert-grid">
+   <article class="cert-card">
+    <div class="cert-year">2026</div>
+    <h3>Fundamentals of Quantitative Modeling</h3>
+    <p>University of Pennsylvania</p>
+   </article>
+   <article class="cert-card">
+    <div class="cert-year">2026</div>
+    <h3>Fundamentals of Data Analysis in Excel</h3>
+    <p>Corporate Finance Institute</p>
+   </article>
+   <article class="cert-card">
+    <div class="cert-year">2026</div>
+    <h3>Python for Finance: Beta and Capital Asset Pricing Model</h3>
+    <p>Coursera Certificate</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="blue-section" id="leadership">
+ <div class="market-grid"></div><div class="curve a"></div><div class="curve c"></div>
+ <div class="container">
+  <div class="section-head">
+   <div>
+    <p class="section-label">Leadership &amp; Activities</p>
+    <h2>Leading, representing, and supporting the SMP community.</h2>
+   </div>
+   <p class="lead">Leadership experience that complements my technical finance background with communication, coordination, and student engagement.</p>
+  </div>
+
+  <div class="leadership-grid">
+   <article class="lead-card">
+    <div class="impact">45%</div>
+    <div class="impact-label">increase in student engagement through cross-cultural initiatives and programming.</div>
+    <hr style="border:0;border-top:1px solid rgba(255,255,255,.13);margin:25px 0">
+    <h3>Washington University in St. Louis — SMP Council</h3>
+    <p class="meta">Vice President, Diversity &amp; Inclusive Student Relations · Sep 2025 – Present</p>
+    <p>
+     Representing student interests within the Specialized Masters Programs and helping strengthen engagement,
+     inclusion, communication, and community.
+    </p>
+   </article>
+
+   <article class="lead-card">
+    <h3>Leadership Contributions</h3>
+    <ul>
+     <li>Led cross-cultural initiatives and coordinated programs that increased student engagement by 45%.</li>
+     <li>Oriented incoming and prospective students to SMP programs, student resources, academic expectations, and the WashU experience.</li>
+     <li>Guided incoming students through their transition into SMP programs and connected them with relevant resources and communities.</li>
+     <li>Represented student perspectives and helped communicate student needs, opportunities, and engagement initiatives across the SMP community.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="skills">
+ <div class="container">
+  <p class="section-label">Capabilities</p>
+  <h2>Finance skills with a technical edge.</h2>
+  <div class="skill-grid">
+   <div class="skill"><h3>Financial Analysis</h3><p>Valuation · Financial modeling · Scenario analysis · Profitability · Capital markets</p></div>
+   <div class="skill"><h3>Risk Management</h3><p>Credit risk · Fixed-income risk · Portfolio risk · Stress testing · Risk controls</p></div>
+   <div class="skill"><h3>Investment &amp; Portfolio Analysis</h3><p>Portfolio construction · Asset allocation · Risk/return · Investment analysis</p></div>
+   <div class="skill"><h3>Programming &amp; Data</h3><p>Python · Pandas · NumPy · Scikit-learn · R · SQL · Matplotlib</p></div>
+   <div class="skill"><h3>Financial Technology</h3><p>Excel · PivotTables · Power Query · XLOOKUP · VBA · Power BI</p></div>
+   <div class="skill"><h3>Professional</h3><p>Technology savvy · Attention to detail · Teamwork · Presentation · Stakeholder communication · Problem solving</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="market-grid"></div>
+ <div class="container">
+  <p class="section-label">Let's Connect</p>
+  <h2>Open to finance opportunities and conversations.</h2>
+  <p class="lead">
+   Interested in opportunities across finance, financial markets and institutions, treasury, risk management, and asset management, with a long-term interest in investment banking and private equity.
+  </p>
+  <div class="contact-links">
+   <a href="tel:+13142976885">314-297-6885</a>
+   <a href="mailto:farai@wustl.edu">farai@wustl.edu</a>
+   <a href="https://www.linkedin.com/in/faraibrady25" target="_blank" rel="noopener">LinkedIn</a>
+   <a href="https://farai-muchechete.github.io" target="_blank" rel="noopener">GitHub / Portfolio</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>© <span id="year"></span> Farai Muchechete · Finance · Risk Management · Investment &amp; Portfolio Analysis</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
